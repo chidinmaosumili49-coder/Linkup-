@@ -3,350 +3,205 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LINKUP - Connect with Everyone</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f2f6ff;
-  color: #172554;
-}
-
-header {
-  background: #1261e8;
-  color: white;
-  padding: 22px;
-  text-align: center;
-}
-
-header h1 { font-size: 32px; }
-
-.hero {
-  background: white;
-  text-align: center;
-  padding: 65px 20px;
-}
-
-.hero h2 { font-size: 32px; margin-bottom: 15px; }
-
-.hero p {
-  color: #64748b;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-button {
-  background: #1261e8;
-  color: white;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-size: 16px;
-  margin: 5px;
-  cursor: pointer;
-}
-
-button:hover { background: #0848b8; }
-button:disabled { opacity: .6; cursor: wait; }
-
-.secondary {
-  background: white;
-  color: #1261e8;
-  border: 1px solid #1261e8;
-}
-
-.features {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
-  padding: 35px 15px;
-}
-
-.feature {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  width: 260px;
-  text-align: center;
-  box-shadow: 0 3px 12px #0000000d;
-}
-
-.feature h3 { margin-bottom: 10px; }
-.feature p { color: #64748b; line-height: 1.5; }
-
-.panel {
-  display: none;
-  max-width: 420px;
-  margin: 30px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px #00000012;
-}
-
-.panel h2 { text-align: center; margin-bottom: 20px; }
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
-#message {
-  text-align: center;
-  margin-top: 15px;
-  color: #1261e8;
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-}
-
-#dashboard { text-align: center; }
-#dashboard h2 { margin-bottom: 15px; }
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #64748b;
-}
-
-@media(max-width: 450px) {
-  .panel { margin: 20px 12px; }
-  .hero h2 { font-size: 27px; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
+header{background:#1261e8;color:white;padding:22px;text-align:center}
+header h1{font-size:32px}
+.hero{background:white;text-align:center;padding:55px 20px}
+.hero h2{font-size:30px;margin-bottom:15px}
+.hero p{color:#64748b;line-height:1.7;margin-bottom:25px}
+button{background:#1261e8;color:white;border:0;padding:13px 22px;border-radius:8px;font-size:16px;margin:5px;cursor:pointer}
+button:hover{background:#0848b8}
+button:disabled{opacity:.6}
+.secondary{background:white;color:#1261e8;border:1px solid #1261e8}
+.features{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:35px 15px}
+.feature{background:white;padding:25px;border-radius:12px;width:260px;text-align:center;box-shadow:0 3px 12px #0000000d}
+.feature h3{margin-bottom:10px}
+.feature p{color:#64748b;line-height:1.5}
+.panel{display:none;max-width:420px;margin:30px auto;padding:25px;background:white;border-radius:12px;box-shadow:0 3px 15px #00000012}
+.panel h2{text-align:center;margin-bottom:20px}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:16px}
+#message{text-align:center;margin-top:15px;color:#1261e8;overflow-wrap:anywhere;line-height:1.5}
+#dashboard{text-align:center}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:450px){.panel{margin:20px 12px}.hero h2{font-size:27px}}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>LINKUP</h1>
-  <p>Connect with Everyone</p>
+<h1>LINKUP</h1>
+<p>Connect with Everyone</p>
 </header>
 
 <section class="hero" id="home">
-  <h2>Welcome to LINKUP</h2>
-  <p>
-    Meet people, make friends and stay connected.<br>
-    Your world. Your people. Your LINKUP.
-  </p>
-  <button onclick="showForm('signup')">Join LINKUP</button>
-  <button class="secondary" onclick="showForm('login')">Log In</button>
+<h2>Welcome to LINKUP</h2>
+<p>Meet people, make friends and stay connected.<br>Your world. Your people. Your LINKUP.</p>
+<button type="button" id="joinBtn">Join LINKUP</button>
+<button type="button" class="secondary" id="loginBtn">Log In</button>
 </section>
 
 <section class="features" id="features">
-  <div class="feature">
-    <h3>Connect</h3>
-    <p>Meet new people and build friendships.</p>
-  </div>
-  <div class="feature">
-    <h3>Share</h3>
-    <p>Share your moments and experiences.</p>
-  </div>
-  <div class="feature">
-    <h3>Discover</h3>
-    <p>Discover people and ideas around you.</p>
-  </div>
+<div class="feature"><h3>Connect</h3><p>Meet new people and build friendships.</p></div>
+<div class="feature"><h3>Share</h3><p>Share your moments and experiences.</p></div>
+<div class="feature"><h3>Discover</h3><p>Discover people and ideas around you.</p></div>
 </section>
 
 <section class="panel" id="authBox">
-  <h2 id="formTitle">Create your account</h2>
-
-  <form id="authForm">
-    <input id="username" type="text"
-      placeholder="Choose a username"
-      autocomplete="username" required>
-
-    <input id="email" type="email"
-      placeholder="Email address"
-      autocomplete="email" required>
-
-    <input id="password" type="password"
-      placeholder="Password (at least 6 characters)"
-      minlength="6" autocomplete="current-password" required>
-
-    <button id="submitButton" type="submit">Create Account</button>
-
-    <button type="button" class="secondary"
-      onclick="closeForms()">Cancel</button>
-  </form>
-
-  <p id="message" aria-live="polite"></p>
+<h2 id="formTitle">Create your account</h2>
+<form id="authForm">
+<input id="username" type="text" placeholder="Choose a username" required>
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" placeholder="Password (at least 6 characters)" minlength="6" required>
+<button id="submitButton" type="submit">Create Account</button>
+<button type="button" class="secondary" id="cancelBtn">Cancel</button>
+</form>
+<p id="message" aria-live="polite"></p>
 </section>
 
 <section class="panel" id="dashboard">
-  <h2>Welcome to LINKUP!</h2>
-  <p id="welcomeMessage"></p>
-  <p>You are successfully logged in.</p>
-  <button onclick="logout()">Log Out</button>
+<h2>Welcome to LINKUP!</h2>
+<p id="welcomeMessage"></p>
+<p>You are successfully logged in.</p>
+<button type="button" id="logoutBtn">Log Out</button>
 </section>
 
-<footer>
-  <p>© 2026 LINKUP. Connect with Everyone.</p>
-</footer>
+<footer><p>© 2026 LINKUP. Connect with Everyone.</p></footer>
 
 <script>
-// SUPABASE CONNECTION
-const SUPABASE_URL =
-  "https://xpblyblrfeabubawkixj.supabase.co";
+const SUPABASE_URL = "https://xpblyblrfeabubawkixj.supabase.co";
 
-// REPLACE THIS WITH YOUR SUPABASE PUBLISHABLE KEY
-const SUPABASE_KEY =
-  "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+// INSERT YOUR PUBLISHABLE KEY BELOW
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
-if (!window.supabase) {
-  document.getElementById("message").textContent =
-    "Connection library failed to load. Check your internet connection.";
-  throw new Error("Supabase library unavailable");
-}
-
-if (SUPABASE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE") {
-  console.warn("Add your Supabase publishable key.");
-}
-
-const supabaseClient = window.supabase.createClient(
+const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
 let currentMode = "signup";
 
+const authBox = document.getElementById("authBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const usernameInput = document.getElementById("username");
+const submitButton = document.getElementById("submitButton");
+
 function showForm(mode) {
   currentMode = mode;
-
-  document.getElementById("authBox").style.display = "block";
-  document.getElementById("dashboard").style.display = "none";
+  authBox.style.display = "block";
+  dashboard.style.display = "none";
 
   document.getElementById("formTitle").textContent =
     mode === "signup" ? "Create your account" : "Welcome back";
 
-  document.getElementById("submitButton").textContent =
+  submitButton.textContent =
     mode === "signup" ? "Create Account" : "Log In";
 
-  document.getElementById("username").style.display =
+  usernameInput.style.display =
     mode === "signup" ? "block" : "none";
 
-  document.getElementById("username").required =
-    mode === "signup";
+  usernameInput.required = mode === "signup";
+  message.textContent = "";
 
-  document.getElementById("message").textContent = "";
-
-  document.getElementById("authBox").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function closeForms() {
-  document.getElementById("authBox").style.display = "none";
+  authBox.scrollIntoView({behavior:"smooth"});
 }
 
 function showDashboard(user) {
   document.getElementById("home").style.display = "none";
   document.getElementById("features").style.display = "none";
-  document.getElementById("authBox").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-
-  const username = user.user_metadata?.username || user.email;
+  authBox.style.display = "none";
+  dashboard.style.display = "block";
 
   document.getElementById("welcomeMessage").textContent =
-    "Hello, " + username + "!";
+    "Hello, " + (user.user_metadata?.username || user.email) + "!";
 
-  document.getElementById("dashboard").scrollIntoView({
-    behavior: "smooth"
-  });
+  dashboard.scrollIntoView({behavior:"smooth"});
 }
 
-document.getElementById("authForm").addEventListener(
-  "submit", async function(event) {
-    event.preventDefault();
+document.getElementById("joinBtn").addEventListener("click", function() {
+  showForm("signup");
+});
 
-    if (SUPABASE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE")sb_publishable_HkkiaHxxAhvUW_juVL4Tfg_MEyzf4jr {
-      document.getElementById("message").textContent =
-        "Please add your Supabase Publishable key first.";
-      return;
-    }
+document.getElementById("loginBtn").addEventListener("click", function() {
+  showForm("login");
+});
 
-    const username =
-      document.getElementById("username").value.trim();
+document.getElementById("cancelBtn").addEventListener("click", function() {
+  authBox.style.display = "none";
+});
 
-    const email =
-      document.getElementById("email").value.trim();
+document.getElementById("authForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-    const password =
-      document.getElementById("password").value;
-
-    const message = document.getElementById("message");
-    const submitButton = document.getElementById("submitButton");
-
-    message.textContent = "Please wait...";
-    submitButton.disabled = true;
-
-    try {
-      if (currentMode === "signup") {
-        const { data, error } =
-          await supabaseClient.auth.signUp({
-            email,
-            password,
-            options: {
-              data: { username }
-            }
-          });
-
-        if (error) throw error;
-
-        if (data.session) {
-          showDashboard(data.user);
-        } else {
-          message.textContent =
-            "Registration received! Check your email to confirm your account, then log in.";
-        }
-
-      } else {
-        const { data, error } =
-          await supabaseClient.auth.signInWithPassword({
-            email,
-            password
-          });
-
-        if (error) throw error;
-
-        showDashboard(data.user);
-      }
-
-    } catch (error) {
-      message.textContent = error.message;
-    } finally {
-      submitButton.disabled = false;
-    }
-  }
-);
-
-async function logout() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert(error.message);
+  if (SUPABASE_KEY ===sb_publishable_HkkiaHxxAhvUW_juVL4Tfg_MEyzf4jr "PASTE_YOUR_PUBLISHABLE_KEY_HERE") {
+    message.textContent = "Please add your Supabase Publishable key first.";
     return;
   }
 
-  document.getElementById("dashboard").style.display = "none";
+  const username = usernameInput.value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  submitButton.disabled = true;
+  message.textContent = "Please wait...";
+
+  try {
+    if (currentMode === "signup") {
+      const {data, error} = await client.auth.signUp({
+        email: email,
+        password: password,
+        options: {data: {username: username}}
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showDashboard(data.user);
+      } else {
+        message.textContent = "Account created! Check your email to confirm your account, then log in.";
+      }
+
+    } else {
+      const {data, error} = await client.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) throw error;
+
+      showDashboard(data.user);
+    }
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async function() {
+  const {error} = await client.auth.signOut();
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  dashboard.style.display = "none";
   document.getElementById("home").style.display = "block";
   document.getElementById("features").style.display = "flex";
-
-  window.scrollTo(0, 0);
-}
+  window.scrollTo(0,0);
+});
 
 async function checkSession() {
-  const { data, error } =
-    await supabaseClient.auth.getSession();
+  const {data, error} = await client.auth.getSession();
 
   if (!error && data.session) {
     showDashboard(data.session.user);
@@ -358,3 +213,4 @@ checkSession();
 
 </body>
 </html>
+
