@@ -78,7 +78,7 @@ footer{text-align:center;padding:25px;color:#64748b}
 const SUPABASE_URL = "https://xpblyblrfeabubawkixj.supabase.co";
 
 // INSERT YOUR PUBLISHABLE KEY BELOW
-const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY = sb_publishable_HkkiaHxxAhvUW_juVL4Tfg_MEyzf4jr
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -140,7 +140,7 @@ document.getElementById("cancelBtn").addEventListener("click", function() {
 document.getElementById("authForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  if (SUPABASE_KEY ===sb_publishable_HkkiaHxxAhvUW_juVL4Tfg_MEyzf4jr "PASTE_YOUR_PUBLISHABLE_KEY_HERE") {
+  if (SUPABASE_KEY sb_publishable_HkkiaHxxAhvUW_juVL4Tfg_MEyzf4jr {
     message.textContent = "Please add your Supabase Publishable key first.";
     return;
   }
