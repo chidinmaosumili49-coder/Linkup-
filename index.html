@@ -107,10 +107,14 @@
     <button onclick="alert('Sign up coming soon!')">
       Join LINKUP
     </button>
+<button onclick="showAuth('signup')">
+  Join LINKUP
+</button>
 
-    <button onclick="alert('Login coming soon!')">
-      Log In
-    </button>
+<button onclick="showAuth('login')">
+  Log In
+</button>
+    
   </section>
 
   <section class="features">
@@ -136,5 +140,104 @@
     <p>© 2026 LINKUP. All rights reserved.</p>
   </footer>
 
+
+<div id="authBox" style="display:none; max-width:400px; margin:30px auto; padding:25px; background:white; border-radius:15px; text-align:center; box-shadow:0 2px 12px #ccd;">
+  <h2 id="authTitle">Join LINKUP</h2>
+
+  <form id="authForm">
+    <input id="username" type="text" placeholder="Choose a username" required style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <input id="email" type="email" placeholder="Email address" required style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <input id="password" type="password" placeholder="Password (at least 6 characters)" required minlength="6" style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <button type="submit" id="authButton">Create Account</button>
+  </form>
+
+  <p id="authMessage" style="margin:12px 0;"></p>
+
+  <button onclick="closeAuth()">Close</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://xpblyblrfeabubawkixj.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let authMode = "signup";
+
+function showAuth(mode) {
+  authMode = mode;
+  document.getElementById("authBox").style.display = "block";
+  document.getElementById("authTitle").textContent =
+    mode === "signup" ? "Join LINKUP" : "Welcome Back";
+  document.getElementById("username").style.display =
+    mode === "signup" ? "block" : "none";
+  document.getElementById("username").required = mode === "signup";
+  document.getElementById("authButton").textContent =
+    mode === "signup" ? "Create Account" : "Log In";
+  document.getElementById("authMessage").textContent = "";
+  document.getElementById("authBox").scrollIntoView({behavior:"smooth"});
+}
+
+function closeAuth() {
+  document.getElementById("authBox").style.display = "none";
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("authMessage");
+  const button = document.getElementById("authButton");
+
+  button.disabled = true;
+  message.textContent = "Please wait...";
+
+  try {
+    let result;
+
+    if (authMode === "signup") {
+      result = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { username: username }
+        }
+      });
+    } else {
+      result = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+    }
+
+    if (result.error) throw result.error;
+
+    message.textContent = authMode === "signup"
+      ? "Account created! Check your email to verify your account."
+      : "Welcome to LINKUP! You are logged in.";
+
+    if (authMode === "login") {
+      document.getElementById("authTitle").textContent =
+        "Welcome to LINKUP, " +
+        (result.data.user.user_metadata.username || "Member") + "!";
+    }
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script> const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";sb_publishable_HkkiaHxxAhvUW_juVL4Tfg_MEyzf4jr
 </body>
 </html>
